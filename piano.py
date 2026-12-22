@@ -456,7 +456,7 @@ class App:
             box = pygame.Rect(r.x, int(self.key_y - (beat - pos) * self.ppb) - h, max(r.w, 20), h)
             color = GREEN if i in self.hits else PURPLE if hand == "L" else BLUE
             pygame.draw.rect(self.screen, color, box, border_radius=6)
-            self.text(self.label(m) or "SHIFT", box.centerx, box.bottom - 22, 28, BG, True)
+            self.text(self.label(m) or "?", box.centerx, box.bottom - 22, 28, BG, True)
 
     def chart(self):
         scores = self.learner.s["scores"]
