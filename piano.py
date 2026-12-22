@@ -125,7 +125,7 @@ def parse_midi(path):
                            "hand":"L" if pitch < 60 else "R"})
     if not events: raise ValueError("MIDI notes are outside TypePiano's C1-B8 range")
     # Trim leading silence so the first note is visible when the song opens.
-    first_beat = min(n["start"] for n in events)
+    first_beat = min((n["start"] for n in events if n["hand"] == "R"), default=min(n["start"] for n in events))
     for n in events:
         n["start"] = round(n["start"] - first_beat, 5)
     if not any(n["hand"] == "R" for n in events):
