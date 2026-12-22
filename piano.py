@@ -254,10 +254,21 @@ class App:
         part = [n for n in self.song["notes"] if t["a"] <= n[1] < t["b"]]
         self.notes = [n for n in part if t["hand"] in ("B", n[3])]
         self.backing = [n for n in part if n not in self.notes]
-        self.spb = 60 / (self.song["bpm"] * t["tempo"])
+        self.speed = 1.0
+        self.spb = 60 / (self.song["bpm"] * t["tempo"] * self.speed)
         self.start = t["a"]
         self.mode, self.message, self.offset = "ready", "", 0
         self.hits = {}
+
+    def change_speed(self, amount):
+        """Change playback speed while keeping the current beat under the playhead."""
+        self.speed = max(0.5, min(2.0, round(self.speed + amount, 2)))
+        if self.mode in ("play", "demo"):
+            current_beat = self.beat()
+            self.spb = 60 / (self.song["bpm"] * self.task["tempo"] * self.speed)
+            self.t0 = self.now() - (current_beat - self.start) * self.spb
+        elif self.mode == "ready":
+            self.spb = 60 / (self.song["bpm"] * self.task["tempo"] * self.speed)
 
     def begin(self, demo=False):
         self.mode = "demo" if demo else "play"
@@ -307,6 +318,10 @@ class App:
             self.set_screen()
         elif k == pygame.K_F2:
             self.metronome = not self.metronome
+        elif k in (pygame.K_LEFTBRACKET, pygame.K_MINUS, pygame.K_KP_MINUS):
+            self.change_speed(-0.05)
+        elif k in (pygame.K_RIGHTBRACKET, pygame.K_EQUALS, pygame.K_KP_PLUS):
+            self.change_speed(0.05)
         elif k == pygame.K_ESCAPE:
             if self.mode == "menu":
                 pygame.quit()
@@ -459,9 +474,11 @@ class App:
             t = self.task
             step = (f"   step {min(self.learner.s['step'] + 1, len(self.learner.steps))}/{len(self.learner.steps)}"
                     if self.kind == "learn" else "")
-            self.text(f"{self.song['title']}   |   {t['kind']}: {HANDS[t['hand']]}   |   {self.song['bpm'] * t['tempo']:.0f} BPM{step}", 20, 15, 40)
-            self.text({"ready": "SPACE: start   TAB: listen   LEFT/RIGHT: change step   ESC: menu", "demo": "Listening...   SPACE: your turn",
-                       "play": "ESC: menu   F2: metronome", "result": "SPACE: next   TAB: listen   ESC: menu"}[self.mode],
+            self.text(f"{self.song['title']}   |   {t['kind']}: {HANDS[t['hand']]}   |   {self.song['bpm'] * t['tempo'] * self.speed:.0f} BPM ({self.speed:.0%}){step}", 20, 15, 40)
+            self.text({"ready": "SPACE: start   TAB: listen   LEFT/RIGHT: change step   [ ]: speed   F2: metronome   ESC: menu",
+                       "demo": "Listening...   SPACE: your turn   [ ]: speed   F2: metronome",
+                       "play": "[ ]: speed   F2: metronome   ESC: menu",
+                       "result": "SPACE: next   TAB: listen   [ ]: speed   ESC: menu"}[self.mode],
                       20, 60, 26, DIM)
             if self.mode in ("play", "demo") and self.now() < self.t0:
                 self.text(str(5 - math.ceil((self.t0 - self.now()) / self.spb)), self.W // 2, self.top + 40, 120, center=True)
