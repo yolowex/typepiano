@@ -18,29 +18,35 @@ def midi(name):
 def load_song(path):
     with open(path, encoding="utf-8") as f:
         raw = json.load(f)
-    notes, spans = [], []
-    for hand, key in (("R", "phrases"), ("L", "left")):
-        beat = 0.0
-        for text in raw.get(key, []):
-            first = beat
-            for token in text.split():
-                name, _, length = token.partition(":")
-                length = float(length or 1)
-                if length <= 0:
-                    raise ValueError("length must be above 0")
-                if name != "R":
-                    if not LOW <= midi(name) <= HIGH:
-                        raise ValueError(f"{name} is out of range")
-                    notes.append((midi(name), beat, length, hand))
-                beat += length
-            if hand == "R":
-                spans.append((first, beat))
+    if "notes" in raw:
+        notes = [(int(n["pitch"]), float(n["start"]), float(n["duration"]), n.get("hand", "R"))
+                 for n in raw["notes"]]
+        spans = [tuple(x) for x in raw.get("spans", [])]
+        if not spans and notes:
+            spans = [(min(n[1] for n in notes), max(n[1]+n[2] for n in notes))]
+    else:
+        notes, spans = [], []
+        for hand, key in (("R", "phrases"), ("L", "left")):
+            beat = 0.0
+            for text in raw.get(key, []):
+                first = beat
+                for token in text.split():
+                    name, _, length = token.partition(":")
+                    length = float(length or 1)
+                    if length <= 0: raise ValueError("length must be above 0")
+                    if name != "R":
+                        if not LOW <= midi(name) <= HIGH: raise ValueError(f"{name} is out of range")
+                        notes.append((midi(name), beat, length, hand))
+                    beat += length
+                if hand == "R": spans.append((first, beat))
     notes.sort(key=lambda n: n[1])
     bpm = float(raw["bpm"])
     if not any(n[3] == "R" for n in notes) or bpm <= 0:
         raise ValueError("needs right-hand notes and a positive bpm")
-    return {"title": str(raw["title"]), "bpm": bpm, "notes": notes, "spans": spans,
-            "two_hands": any(n[3] == "L" for n in notes)}
+    if any(not LOW <= n[0] <= HIGH or n[2] <= 0 or n[3] not in ("R","L") for n in notes):
+        raise ValueError("invalid MIDI note data")
+    return {"title":str(raw["title"]), "bpm":bpm, "notes":notes, "spans":spans,
+            "two_hands":any(n[3] == "L" for n in notes)}
 
 def sound(freq, seconds, decay, volume):
     parts = [(h, a) for h, a in ((1, 1), (2, .4), (3, .15)) if freq * h < 10000]
@@ -120,15 +126,37 @@ class App:
 
     def import_song(self, path):
         try:
-            title = load_song(path)["title"]
-            dest = os.path.join(SONGS, os.path.basename(path))
-            if os.path.exists(dest):
-                raise ValueError("a file with that name already exists")
-            shutil.copy(path, dest)
+            ext = os.path.splitext(path)[1].lower()
+            if ext in (".mid", ".midi"):
+                raw = parse_midi(path)
+                title = raw["title"]
+                dest = os.path.join(SONGS, os.path.splitext(os.path.basename(path))[0] + ".json")
+                with open(dest, "x", encoding="utf-8") as f:
+                    json.dump(raw, f, indent=2)
+            elif ext == ".json":
+                title = load_song(path)["title"]
+                dest = os.path.join(SONGS, os.path.basename(path))
+                if os.path.exists(dest): raise ValueError("a song with that filename already exists")
+                shutil.copy(path, dest)
+            else:
+                raise ValueError("choose a .mid, .midi, or .json file")
             self.menu()
             self.message = f"Imported {title}"
         except Exception as e:
             self.message = f"Import failed: {e}"
+
+    def choose_song_file(self):
+        try:
+            import tkinter as tk
+            from tkinter import filedialog
+            root = tk.Tk(); root.withdraw(); root.attributes("-topmost", True)
+            path = filedialog.askopenfilename(title="Import a song",
+                filetypes=[("MIDI and TypePiano songs", "*.mid *.midi *.json"),
+                           ("MIDI files", "*.mid *.midi"), ("JSON songs", "*.json")])
+            root.destroy()
+            if path: self.import_song(path)
+        except Exception as e:
+            self.message = f"File picker unavailable: {e}"
 
     def prepare(self):
         spans = self.song["spans"]
@@ -200,7 +228,9 @@ class App:
             self.message = ""
             self.menu()
         elif self.mode == "menu":
-            if pygame.K_1 <= k <= pygame.K_9 and k - pygame.K_1 < len(self.songs):
+            if k == pygame.K_i:
+                self.choose_song_file()
+            elif pygame.K_1 <= k <= pygame.K_9 and k - pygame.K_1 < len(self.songs):
                 self.sel = k - pygame.K_1
             elif k in (pygame.K_UP, pygame.K_DOWN) and self.songs:
                 self.sel = (self.sel + (1 if k == pygame.K_DOWN else -1)) % len(self.songs)
@@ -335,7 +365,7 @@ class App:
         if self.mode == "menu":
             self.text("TypePiano", 20, 15, 72)
             self.text("UP/DOWN: choose   ENTER: learn   SPACE: play song   TAB: listen   F1: free play", 20, 70, 26, DIM)
-            self.text("F11: window (then drop a .json to import)   F5: reload   ESC: quit", 20, 95, 26, DIM)
+            self.text("I: import MIDI/JSON   or drag a file here   F5: reload   ESC: quit", 20, 95, 26, DIM)
         elif self.mode == "free":
             self.text("Free play", 20, 15, 48)
             self.text("ESC: menu", 20, 65, 26, DIM)
