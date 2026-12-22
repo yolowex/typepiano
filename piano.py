@@ -318,9 +318,9 @@ class App:
             self.set_screen()
         elif k == pygame.K_F2:
             self.metronome = not self.metronome
-        elif k in (pygame.K_LEFTBRACKET, pygame.K_MINUS, pygame.K_KP_MINUS):
+        elif k in (pygame.K_LEFTBRACKET, pygame.K_MINUS, pygame.K_KP_MINUS) and self.mode in ("ready", "play", "demo", "result"):
             self.change_speed(-0.05)
-        elif k in (pygame.K_RIGHTBRACKET, pygame.K_EQUALS, pygame.K_KP_PLUS):
+        elif k in (pygame.K_RIGHTBRACKET, pygame.K_EQUALS, pygame.K_KP_PLUS) and self.mode in ("ready", "play", "demo", "result"):
             self.change_speed(0.05)
         elif k == pygame.K_ESCAPE:
             if self.mode == "menu":
