@@ -217,15 +217,39 @@ class App:
                 raw = parse_midi(path)
                 title = raw["title"]
                 dest = os.path.join(SONGS, os.path.splitext(os.path.basename(path))[0] + ".json")
-                with open(dest, "x", encoding="utf-8") as f:
-                    json.dump(raw, f, indent=2)
             elif ext == ".json":
+                with open(path, encoding="utf-8") as f:
+                    raw = json.load(f)
                 title = load_song(path)["title"]
                 dest = os.path.join(SONGS, os.path.basename(path))
                 if os.path.exists(dest): raise ValueError("a song with that filename already exists")
-                shutil.copy(path, dest)
             else:
                 raise ValueError("choose a .mid, .midi, or .json file")
+
+            # Learning starts with the right hand, so align imported material to
+            # its first melody note rather than an earlier bass/accompaniment note.
+            # Keep accompaniment that overlaps the melody entrance.
+            if "notes" in raw:
+                melody_starts = [float(n["start"]) for n in raw["notes"]
+                                 if n.get("hand", "R") == "R"]
+                if melody_starts:
+                    first = min(melody_starts)
+                    if first > 0:
+                        kept = []
+                        for note in raw["notes"]:
+                            start = float(note["start"]) - first
+                            end = start + float(note["duration"])
+                            if end <= 0:
+                                continue
+                            note = dict(note)
+                            note["start"] = round(max(0.0, start), 5)
+                            note["duration"] = round(end - max(0.0, start), 5)
+                            kept.append(note)
+                        raw["notes"] = kept
+                        raw["spans"] = [[0.0, round(max(
+                            n["start"] + n["duration"] for n in kept), 5)]]
+            with open(dest, "x", encoding="utf-8") as f:
+                json.dump(raw, f, indent=2)
             self.menu()
             self.message = f"Imported {title}"
         except Exception as e:
