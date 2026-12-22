@@ -48,6 +48,88 @@ def load_song(path):
     return {"title":str(raw["title"]), "bpm":bpm, "notes":notes, "spans":spans,
             "two_hands":any(n[3] == "L" for n in notes)}
 
+
+def read_varlen(data, pos):
+    value = 0
+    while True:
+        if pos >= len(data): raise ValueError("truncated MIDI event")
+        byte = data[pos]; pos += 1
+        value = (value << 7) | (byte & 0x7f)
+        if not byte & 0x80: return value, pos
+
+def parse_midi(path):
+    """Parse standard MIDI (format 0/1) without external packages."""
+    data = open(path, "rb").read()
+    if len(data) < 14 or data[:4] != b"MThd": raise ValueError("not a valid MIDI file")
+    import struct
+    header_len = int.from_bytes(data[4:8], "big")
+    fmt, track_count, division = struct.unpack(">HHH", data[8:14])
+    if fmt not in (0, 1): raise ValueError("only standard MIDI format 0 or 1 is supported")
+    if division & 0x8000 or division == 0: raise ValueError("SMPTE-time MIDI files are not supported")
+    pos = 8 + header_len
+    tempos, raw_notes = [(0, 500000)], []
+    for track_no in range(track_count):
+        if data[pos:pos+4] != b"MTrk": raise ValueError("invalid MIDI track")
+        size = int.from_bytes(data[pos+4:pos+8], "big")
+        track = data[pos+8:pos+8+size]; pos += 8 + size
+        p = tick = running = 0
+        active = {}
+        while p < len(track):
+            delta, p = read_varlen(track, p); tick += delta
+            if p >= len(track): break
+            status = track[p]
+            if status & 0x80:
+                p += 1
+                if status < 0xf0: running = status
+            else:
+                if not running: raise ValueError("invalid MIDI running status")
+                status = running
+            if status == 0xff:
+                if p >= len(track): break
+                kind = track[p]; p += 1
+                length, p = read_varlen(track, p)
+                payload = track[p:p+length]; p += length
+                if kind == 0x51 and length == 3: tempos.append((tick, int.from_bytes(payload, "big")))
+                continue
+            if status in (0xf0, 0xf7):
+                length, p = read_varlen(track, p); p += length; continue
+            if status >= 0xf0:
+                p += {0xf1:1, 0xf2:2, 0xf3:1}.get(status, 0); continue
+            command, channel = status & 0xf0, status & 0x0f
+            if p + 2 > len(track): break
+            a, b = track[p], track[p+1]; p += 2
+            key = (channel, a)
+            if command == 0x90 and b:
+                active.setdefault(key, []).append(tick)
+            elif command == 0x80 or (command == 0x90 and not b):
+                queue = active.get(key, [])
+                if queue:
+                    start = queue.pop(0)
+                    if tick > start: raw_notes.append((start, tick, a))
+    if not raw_notes: raise ValueError("MIDI contains no playable notes")
+    tempos.sort()
+    def seconds_at(target):
+        elapsed, last_tick, tempo = 0.0, 0, 500000
+        for at, new_tempo in tempos:
+            if at > target: break
+            if at > last_tick:
+                elapsed += (at-last_tick) * tempo / division / 1000000
+                last_tick = at
+            tempo = new_tempo
+        return elapsed + (target-last_tick) * tempo / division / 1000000
+    events = []
+    for start, end, pitch in raw_notes:
+        a, b = seconds_at(start)*2, seconds_at(end)*2
+        if LOW <= pitch <= HIGH and b > a:
+            events.append({"pitch":pitch,"start":round(a,5),"duration":round(b-a,5),
+                           "hand":"L" if pitch < 60 else "R"})
+    if not any(n["hand"] == "R" for n in events):
+        for n in events: n["hand"] = "R"
+    if not events: raise ValueError("MIDI notes are outside TypePiano's C1-B8 range")
+    return {"title":os.path.splitext(os.path.basename(path))[0].replace("_"," ").title(),
+            "bpm":120,"notes":events,
+            "spans":[(0.0,max(n["start"]+n["duration"] for n in events))]}
+
 def sound(freq, seconds, decay, volume):
     parts = [(h, a) for h, a in ((1, 1), (2, .4), (3, .15)) if freq * h < 10000]
     step = 2 * math.pi * freq / RATE
