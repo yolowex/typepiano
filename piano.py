@@ -149,12 +149,10 @@ class App:
         pygame.mixer.set_num_channels(48)
         self.full = True
         self.set_screen()
-        self.keys = {}  # keycode -> (midi, row)
-        for row, (chars, octave, hand) in enumerate(ROWS):
+        self.keys = {}  # keycode -> (midi, row, hand)
+        for row, (chars, octave, hand, semitone) in enumerate(ROWS):
             for i, c in enumerate(chars):
-                self.keys[pygame.key.key_code(c)] = (12 * (octave + 1) + i, row, hand)
-        for alias, c in ALIASES.items():
-            self.keys[pygame.key.key_code(alias)] = self.keys[pygame.key.key_code(c)]
+                self.keys[pygame.key.key_code(c)] = (12 * (octave + 1) + semitone + i, row, hand)
         self.sounds = {}
         for m in range(LOW, HIGH + 1):
             if m % 8 == 0:
@@ -512,11 +510,11 @@ class App:
             self.text(self.message, self.W // 2, 92, 40, GOLD, True)
         self.text(f"Octave shift {self.offset:+d}   (Left Shift down, Right Shift up)", self.W // 2, self.H - 28, 26, DIM, True)
 
-        for chars, octave in ROWS:  # colored strip = the range of each row
-            a = 12 * (octave + 1 + self.offset)
+        for chars, octave, hand, semitone in ROWS:  # colored strip = mapped key range
+            a = 12 * (octave + 1 + self.offset) + semitone
             z = min(HIGH, a + len(chars) - 1)
-            if a in self.rects:
-                color = ROW_COLORS[(octave - ROWS[0][1]) % 4]
+            if a in self.rects and z in self.rects:
+                color = BLUE if hand == "R" else PURPLE
                 pygame.draw.rect(self.screen, color, (self.rects[a].x, self.key_y - 6, self.rects[z].right - self.rects[a].x - 2, 5))
         down = {m for m, _ in self.held.values()}
         hints = set()
