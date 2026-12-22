@@ -123,9 +123,13 @@ def parse_midi(path):
         if LOW <= pitch <= HIGH and b > a:
             events.append({"pitch":pitch,"start":round(a,5),"duration":round(b-a,5),
                            "hand":"L" if pitch < 60 else "R"})
+    if not events: raise ValueError("MIDI notes are outside TypePiano's C1-B8 range")
+    # Trim leading silence so the first note is visible when the song opens.
+    first_beat = min(n["start"] for n in events)
+    for n in events:
+        n["start"] = round(n["start"] - first_beat, 5)
     if not any(n["hand"] == "R" for n in events):
         for n in events: n["hand"] = "R"
-    if not events: raise ValueError("MIDI notes are outside TypePiano's C1-B8 range")
     return {"title":os.path.splitext(os.path.basename(path))[0].replace("_"," ").title(),
             "bpm":120,"notes":events,
             "spans":[(0.0,max(n["start"]+n["duration"] for n in events))]}
