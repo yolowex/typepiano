@@ -4,1215 +4,1215 @@
   "notes": [
     {
       "pitch": 74,
-      "start": 61.9599,
+      "start": 0,
       "duration": 0.5675,
       "hand": "R"
     },
     {
       "pitch": 76,
-      "start": 62.5599,
+      "start": 0.6,
       "duration": 0.5675,
       "hand": "R"
     },
     {
       "pitch": 78,
-      "start": 63.15989,
+      "start": 1.19999,
       "duration": 0.5675,
       "hand": "R"
     },
     {
       "pitch": 79,
-      "start": 63.75989,
+      "start": 1.79999,
       "duration": 0.5675,
       "hand": "R"
     },
     {
       "pitch": 81,
-      "start": 64.35989,
+      "start": 2.39999,
       "duration": 0.5675,
       "hand": "R"
     },
     {
       "pitch": 76,
-      "start": 64.95989,
+      "start": 2.99999,
       "duration": 0.5675,
       "hand": "R"
     },
     {
       "pitch": 81,
-      "start": 65.55989,
+      "start": 3.59999,
       "duration": 0.5675,
       "hand": "R"
     },
     {
       "pitch": 79,
-      "start": 66.15989,
+      "start": 4.19999,
       "duration": 0.5675,
       "hand": "R"
     },
     {
       "pitch": 78,
-      "start": 66.75989,
+      "start": 4.79999,
       "duration": 0.5675,
       "hand": "R"
     },
     {
       "pitch": 83,
-      "start": 67.35989,
+      "start": 5.39999,
       "duration": 0.5675,
       "hand": "R"
     },
     {
       "pitch": 81,
-      "start": 67.95989,
+      "start": 5.99999,
       "duration": 0.5675,
       "hand": "R"
     },
     {
       "pitch": 79,
-      "start": 68.55989,
+      "start": 6.59999,
       "duration": 0.5675,
       "hand": "R"
     },
     {
       "pitch": 81,
-      "start": 69.15988,
+      "start": 7.19998,
       "duration": 0.5675,
       "hand": "R"
     },
     {
       "pitch": 79,
-      "start": 69.75988,
+      "start": 7.79998,
       "duration": 0.5675,
       "hand": "R"
     },
     {
       "pitch": 78,
-      "start": 70.35988,
+      "start": 8.39998,
       "duration": 0.5675,
       "hand": "R"
     },
     {
       "pitch": 76,
-      "start": 70.95988,
+      "start": 8.99998,
       "duration": 0.5675,
       "hand": "R"
     },
     {
       "pitch": 74,
-      "start": 71.55988,
+      "start": 9.59998,
       "duration": 0.5675,
       "hand": "R"
     },
     {
       "pitch": 71,
-      "start": 72.15988,
+      "start": 10.19998,
       "duration": 0.5675,
       "hand": "R"
     },
     {
       "pitch": 71,
-      "start": 72.75988,
+      "start": 10.79998,
       "duration": 0.5675,
       "hand": "R"
     },
     {
       "pitch": 73,
-      "start": 73.35988,
+      "start": 11.39998,
       "duration": 0.5675,
       "hand": "R"
     },
     {
       "pitch": 74,
-      "start": 73.95988,
+      "start": 11.99998,
       "duration": 0.5675,
       "hand": "R"
     },
     {
       "pitch": 78,
-      "start": 74.55988,
+      "start": 12.59998,
       "duration": 0.2975,
       "hand": "R"
     },
     {
       "pitch": 76,
-      "start": 74.85988,
+      "start": 12.89998,
       "duration": 0.2975,
       "hand": "R"
     },
     {
       "pitch": 74,
-      "start": 75.15987,
+      "start": 13.19997,
       "duration": 0.5675,
       "hand": "R"
     },
     {
       "pitch": 78,
-      "start": 75.75987,
+      "start": 13.79997,
       "duration": 0.5675,
       "hand": "R"
     },
     {
       "pitch": 79,
-      "start": 76.35987,
+      "start": 14.39997,
       "duration": 0.5675,
       "hand": "R"
     },
     {
       "pitch": 74,
-      "start": 76.95987,
+      "start": 14.99997,
       "duration": 0.2975,
       "hand": "R"
     },
     {
       "pitch": 73,
-      "start": 77.25987,
+      "start": 15.29997,
       "duration": 0.2975,
       "hand": "R"
     },
     {
       "pitch": 71,
-      "start": 77.55987,
+      "start": 15.59997,
       "duration": 0.5675,
       "hand": "R"
     },
     {
       "pitch": 73,
-      "start": 78.15987,
+      "start": 16.19997,
       "duration": 0.5975,
       "hand": "R"
     },
     {
       "pitch": 74,
-      "start": 78.75987,
+      "start": 16.79997,
       "duration": 1.7075,
       "hand": "R"
     },
     {
       "pitch": 73,
-      "start": 80.55987,
+      "start": 18.59997,
       "duration": 0.5675,
       "hand": "R"
     },
     {
       "pitch": 81,
-      "start": 81.15986,
-      "duration": 0.5675,
-      "hand": "R"
-    },
-    {
-      "pitch": 78,
-      "start": 81.75986,
-      "duration": 0.2975,
-      "hand": "R"
-    },
-    {
-      "pitch": 79,
-      "start": 82.05986,
-      "duration": 0.2975,
-      "hand": "R"
-    },
-    {
-      "pitch": 81,
-      "start": 82.35986,
+      "start": 19.19996,
       "duration": 0.5675,
       "hand": "R"
     },
     {
       "pitch": 78,
-      "start": 82.95986,
+      "start": 19.79996,
       "duration": 0.2975,
       "hand": "R"
     },
     {
       "pitch": 79,
-      "start": 83.25986,
+      "start": 20.09996,
       "duration": 0.2975,
       "hand": "R"
     },
     {
       "pitch": 81,
-      "start": 83.55986,
+      "start": 20.39996,
+      "duration": 0.5675,
+      "hand": "R"
+    },
+    {
+      "pitch": 78,
+      "start": 20.99996,
+      "duration": 0.2975,
+      "hand": "R"
+    },
+    {
+      "pitch": 79,
+      "start": 21.29996,
+      "duration": 0.2975,
+      "hand": "R"
+    },
+    {
+      "pitch": 81,
+      "start": 21.59996,
       "duration": 0.2825,
       "hand": "R"
     },
     {
       "pitch": 69,
-      "start": 83.85986,
+      "start": 21.89996,
       "duration": 0.2825,
       "hand": "R"
     },
     {
       "pitch": 71,
-      "start": 84.15986,
+      "start": 22.19996,
       "duration": 0.2825,
       "hand": "R"
     },
     {
       "pitch": 73,
-      "start": 84.45986,
+      "start": 22.49996,
       "duration": 0.2825,
       "hand": "R"
     },
     {
       "pitch": 74,
-      "start": 84.75986,
+      "start": 22.79996,
       "duration": 0.2825,
       "hand": "R"
     },
     {
       "pitch": 76,
-      "start": 85.05986,
+      "start": 23.09996,
       "duration": 0.2825,
       "hand": "R"
     },
     {
       "pitch": 78,
-      "start": 85.35986,
+      "start": 23.39996,
       "duration": 0.2825,
       "hand": "R"
     },
     {
       "pitch": 79,
-      "start": 85.65986,
+      "start": 23.69996,
       "duration": 0.2825,
       "hand": "R"
     },
     {
       "pitch": 78,
-      "start": 85.95986,
+      "start": 23.99996,
       "duration": 0.5675,
       "hand": "R"
     },
     {
       "pitch": 74,
-      "start": 86.55986,
+      "start": 24.59996,
       "duration": 0.2975,
       "hand": "R"
     },
     {
       "pitch": 76,
-      "start": 86.85986,
+      "start": 24.89996,
       "duration": 0.2975,
       "hand": "R"
     },
     {
       "pitch": 78,
-      "start": 87.15985,
+      "start": 25.19995,
       "duration": 0.5675,
       "hand": "R"
     },
     {
       "pitch": 66,
-      "start": 87.75985,
+      "start": 25.79995,
       "duration": 0.2975,
       "hand": "R"
     },
     {
       "pitch": 67,
-      "start": 88.05985,
+      "start": 26.09995,
       "duration": 0.2825,
       "hand": "R"
     },
     {
       "pitch": 69,
-      "start": 88.35985,
+      "start": 26.39995,
       "duration": 0.2825,
       "hand": "R"
     },
     {
       "pitch": 71,
-      "start": 88.65985,
+      "start": 26.69995,
       "duration": 0.2825,
       "hand": "R"
     },
     {
       "pitch": 69,
-      "start": 88.95985,
+      "start": 26.99995,
       "duration": 0.2825,
       "hand": "R"
     },
     {
       "pitch": 67,
-      "start": 89.25985,
+      "start": 27.29995,
       "duration": 0.2825,
       "hand": "R"
     },
     {
       "pitch": 69,
-      "start": 89.55985,
+      "start": 27.59995,
       "duration": 0.2825,
       "hand": "R"
     },
     {
       "pitch": 66,
-      "start": 89.85985,
+      "start": 27.89995,
       "duration": 0.2825,
       "hand": "R"
     },
     {
       "pitch": 67,
-      "start": 90.15985,
+      "start": 28.19995,
       "duration": 0.2825,
       "hand": "R"
     },
     {
       "pitch": 69,
-      "start": 90.45985,
+      "start": 28.49995,
       "duration": 0.2825,
       "hand": "R"
     },
     {
       "pitch": 67,
-      "start": 90.75985,
+      "start": 28.79995,
       "duration": 0.5675,
       "hand": "R"
     },
     {
       "pitch": 71,
-      "start": 91.35985,
+      "start": 29.39995,
       "duration": 0.2975,
       "hand": "R"
     },
     {
       "pitch": 69,
-      "start": 91.65985,
+      "start": 29.69995,
       "duration": 0.2975,
       "hand": "R"
     },
     {
       "pitch": 67,
-      "start": 91.95985,
+      "start": 29.99995,
       "duration": 0.5675,
       "hand": "R"
     },
     {
       "pitch": 66,
-      "start": 92.55985,
+      "start": 30.59995,
       "duration": 0.2975,
       "hand": "R"
     },
     {
       "pitch": 64,
-      "start": 92.85985,
+      "start": 30.89995,
       "duration": 0.2825,
       "hand": "R"
     },
     {
       "pitch": 66,
-      "start": 93.15984,
+      "start": 31.19994,
       "duration": 0.2825,
       "hand": "R"
     },
     {
       "pitch": 64,
-      "start": 93.45984,
+      "start": 31.49994,
       "duration": 0.2825,
       "hand": "R"
     },
     {
       "pitch": 62,
-      "start": 93.75984,
+      "start": 31.79994,
       "duration": 0.2825,
       "hand": "R"
     },
     {
       "pitch": 64,
-      "start": 94.05984,
+      "start": 32.09994,
       "duration": 0.2825,
       "hand": "R"
     },
     {
       "pitch": 66,
-      "start": 94.35984,
+      "start": 32.39994,
       "duration": 0.2825,
       "hand": "R"
     },
     {
       "pitch": 67,
-      "start": 94.65984,
+      "start": 32.69994,
       "duration": 0.2825,
       "hand": "R"
     },
     {
       "pitch": 69,
-      "start": 94.95984,
+      "start": 32.99994,
       "duration": 0.2825,
       "hand": "R"
     },
     {
       "pitch": 71,
-      "start": 95.25984,
+      "start": 33.29994,
       "duration": 0.2825,
       "hand": "R"
     },
     {
       "pitch": 67,
-      "start": 95.55984,
+      "start": 33.59994,
       "duration": 0.5675,
       "hand": "R"
     },
     {
       "pitch": 71,
-      "start": 96.15984,
+      "start": 34.19994,
       "duration": 0.2975,
       "hand": "R"
     },
     {
       "pitch": 69,
-      "start": 96.45984,
+      "start": 34.49994,
       "duration": 0.2825,
       "hand": "R"
     },
     {
       "pitch": 71,
-      "start": 96.75984,
+      "start": 34.79994,
       "duration": 0.5675,
       "hand": "R"
     },
     {
       "pitch": 73,
-      "start": 97.35984,
+      "start": 35.39994,
       "duration": 0.2975,
       "hand": "R"
     },
     {
       "pitch": 74,
-      "start": 97.65984,
+      "start": 35.69994,
       "duration": 0.2825,
       "hand": "R"
     },
     {
       "pitch": 69,
-      "start": 97.95984,
+      "start": 35.99994,
       "duration": 0.2825,
       "hand": "R"
     },
     {
       "pitch": 71,
-      "start": 98.25984,
+      "start": 36.29994,
       "duration": 0.2825,
       "hand": "R"
     },
     {
       "pitch": 73,
-      "start": 98.55984,
+      "start": 36.59994,
       "duration": 0.2825,
       "hand": "R"
     },
     {
       "pitch": 74,
-      "start": 98.85984,
+      "start": 36.89994,
       "duration": 0.2825,
       "hand": "R"
     },
     {
       "pitch": 76,
-      "start": 99.15983,
+      "start": 37.19993,
       "duration": 0.2825,
       "hand": "R"
     },
     {
       "pitch": 78,
-      "start": 99.45983,
+      "start": 37.49993,
       "duration": 0.2825,
       "hand": "R"
     },
     {
       "pitch": 79,
-      "start": 99.75983,
+      "start": 37.79993,
       "duration": 0.2825,
       "hand": "R"
     },
     {
       "pitch": 81,
-      "start": 100.05983,
+      "start": 38.09993,
       "duration": 0.2825,
       "hand": "R"
     },
     {
       "pitch": 81,
-      "start": 100.35983,
+      "start": 38.39993,
       "duration": 0.5675,
       "hand": "R"
     },
     {
       "pitch": 78,
-      "start": 100.95983,
+      "start": 38.99993,
       "duration": 0.2975,
       "hand": "R"
     },
     {
       "pitch": 79,
-      "start": 101.25983,
+      "start": 39.29993,
       "duration": 0.2975,
       "hand": "R"
     },
     {
       "pitch": 81,
-      "start": 101.55983,
+      "start": 39.59993,
       "duration": 0.5675,
       "hand": "R"
     },
     {
       "pitch": 78,
-      "start": 102.15983,
+      "start": 40.19993,
       "duration": 0.2975,
       "hand": "R"
     },
     {
       "pitch": 79,
-      "start": 102.45983,
+      "start": 40.49993,
       "duration": 0.2975,
       "hand": "R"
     },
     {
       "pitch": 81,
-      "start": 102.75983,
+      "start": 40.79993,
       "duration": 0.2825,
       "hand": "R"
     },
     {
       "pitch": 69,
-      "start": 103.05983,
+      "start": 41.09993,
       "duration": 0.2825,
       "hand": "R"
     },
     {
       "pitch": 71,
-      "start": 103.35983,
+      "start": 41.39993,
       "duration": 0.2825,
       "hand": "R"
     },
     {
       "pitch": 73,
-      "start": 103.65983,
+      "start": 41.69993,
       "duration": 0.2825,
       "hand": "R"
     },
     {
       "pitch": 74,
-      "start": 103.95983,
+      "start": 41.99993,
       "duration": 0.2825,
       "hand": "R"
     },
     {
       "pitch": 76,
-      "start": 104.25983,
+      "start": 42.29993,
       "duration": 0.2825,
       "hand": "R"
     },
     {
       "pitch": 78,
-      "start": 104.55983,
+      "start": 42.59993,
       "duration": 0.2825,
       "hand": "R"
     },
     {
       "pitch": 79,
-      "start": 104.85983,
+      "start": 42.89993,
       "duration": 0.2825,
       "hand": "R"
     },
     {
       "pitch": 78,
-      "start": 105.15982,
+      "start": 43.19992,
       "duration": 0.5675,
       "hand": "R"
     },
     {
       "pitch": 74,
-      "start": 105.75982,
+      "start": 43.79992,
       "duration": 0.2975,
       "hand": "R"
     },
     {
       "pitch": 76,
-      "start": 106.05982,
+      "start": 44.09992,
       "duration": 0.2975,
       "hand": "R"
     },
     {
       "pitch": 78,
-      "start": 106.35982,
+      "start": 44.39992,
       "duration": 0.5675,
       "hand": "R"
     },
     {
       "pitch": 66,
-      "start": 106.95982,
+      "start": 44.99992,
       "duration": 0.2975,
       "hand": "R"
     },
     {
       "pitch": 67,
-      "start": 107.25982,
+      "start": 45.29992,
       "duration": 0.2825,
       "hand": "R"
     },
     {
       "pitch": 69,
-      "start": 107.55982,
+      "start": 45.59992,
       "duration": 0.2825,
       "hand": "R"
     },
     {
       "pitch": 71,
-      "start": 107.85982,
+      "start": 45.89992,
       "duration": 0.2825,
       "hand": "R"
     },
     {
       "pitch": 69,
-      "start": 108.15982,
+      "start": 46.19992,
       "duration": 0.2825,
       "hand": "R"
     },
     {
       "pitch": 67,
-      "start": 108.45982,
+      "start": 46.49992,
       "duration": 0.2825,
       "hand": "R"
     },
     {
       "pitch": 69,
-      "start": 108.75982,
+      "start": 46.79992,
       "duration": 0.2825,
       "hand": "R"
     },
     {
       "pitch": 66,
-      "start": 109.05982,
+      "start": 47.09992,
       "duration": 0.2825,
       "hand": "R"
     },
     {
       "pitch": 67,
-      "start": 109.35982,
+      "start": 47.39992,
       "duration": 0.2825,
       "hand": "R"
     },
     {
       "pitch": 69,
-      "start": 109.65982,
+      "start": 47.69992,
       "duration": 0.2825,
       "hand": "R"
     },
     {
       "pitch": 67,
-      "start": 109.95982,
+      "start": 47.99992,
       "duration": 0.5675,
       "hand": "R"
     },
     {
       "pitch": 71,
-      "start": 110.55982,
+      "start": 48.59992,
       "duration": 0.2975,
       "hand": "R"
     },
     {
       "pitch": 69,
-      "start": 110.85982,
+      "start": 48.89992,
       "duration": 0.2975,
       "hand": "R"
     },
     {
       "pitch": 67,
-      "start": 111.15981,
+      "start": 49.19991,
       "duration": 0.5675,
       "hand": "R"
     },
     {
       "pitch": 66,
-      "start": 111.75981,
+      "start": 49.79991,
       "duration": 0.2975,
       "hand": "R"
     },
     {
       "pitch": 64,
-      "start": 112.05981,
+      "start": 50.09991,
       "duration": 0.2825,
       "hand": "R"
     },
     {
       "pitch": 66,
-      "start": 112.35981,
+      "start": 50.39991,
       "duration": 0.2825,
       "hand": "R"
     },
     {
       "pitch": 64,
-      "start": 112.65981,
+      "start": 50.69991,
       "duration": 0.2825,
       "hand": "R"
     },
     {
       "pitch": 62,
-      "start": 112.95981,
+      "start": 50.99991,
       "duration": 0.2825,
       "hand": "R"
     },
     {
       "pitch": 64,
-      "start": 113.25981,
+      "start": 51.29991,
       "duration": 0.2825,
       "hand": "R"
     },
     {
       "pitch": 66,
-      "start": 113.55981,
+      "start": 51.59991,
       "duration": 0.2825,
       "hand": "R"
     },
     {
       "pitch": 67,
-      "start": 113.85981,
+      "start": 51.89991,
       "duration": 0.2825,
       "hand": "R"
     },
     {
       "pitch": 69,
-      "start": 114.15981,
+      "start": 52.19991,
       "duration": 0.2825,
       "hand": "R"
     },
     {
       "pitch": 71,
-      "start": 114.45981,
+      "start": 52.49991,
       "duration": 0.2825,
       "hand": "R"
     },
     {
       "pitch": 67,
-      "start": 114.75981,
+      "start": 52.79991,
       "duration": 0.5675,
       "hand": "R"
     },
     {
       "pitch": 71,
-      "start": 115.35981,
+      "start": 53.39991,
       "duration": 0.2975,
       "hand": "R"
     },
     {
       "pitch": 69,
-      "start": 115.65981,
+      "start": 53.69991,
       "duration": 0.2825,
       "hand": "R"
     },
     {
       "pitch": 71,
-      "start": 115.95981,
+      "start": 53.99991,
       "duration": 0.5675,
       "hand": "R"
     },
     {
       "pitch": 73,
-      "start": 116.55981,
+      "start": 54.59991,
       "duration": 0.2975,
       "hand": "R"
     },
     {
       "pitch": 74,
-      "start": 116.85981,
+      "start": 54.89991,
       "duration": 0.2825,
       "hand": "R"
     },
     {
       "pitch": 69,
-      "start": 117.1598,
+      "start": 55.1999,
       "duration": 0.2825,
       "hand": "R"
     },
     {
       "pitch": 71,
-      "start": 117.4598,
+      "start": 55.4999,
       "duration": 0.2825,
       "hand": "R"
     },
     {
       "pitch": 73,
-      "start": 117.7598,
+      "start": 55.7999,
       "duration": 0.2825,
       "hand": "R"
     },
     {
       "pitch": 74,
-      "start": 118.0598,
+      "start": 56.0999,
       "duration": 0.2825,
       "hand": "R"
     },
     {
       "pitch": 76,
-      "start": 118.3598,
+      "start": 56.3999,
       "duration": 0.2825,
       "hand": "R"
     },
     {
       "pitch": 78,
-      "start": 118.6598,
+      "start": 56.6999,
       "duration": 0.2825,
       "hand": "R"
     },
     {
       "pitch": 79,
-      "start": 118.9598,
+      "start": 56.9999,
       "duration": 0.2825,
       "hand": "R"
     },
     {
       "pitch": 81,
-      "start": 119.2598,
+      "start": 57.2999,
       "duration": 0.2825,
       "hand": "R"
     },
     {
       "pitch": 78,
-      "start": 119.5598,
+      "start": 57.5999,
       "duration": 0.5675,
       "hand": "R"
     },
     {
       "pitch": 74,
-      "start": 120.1598,
+      "start": 58.1999,
       "duration": 0.2975,
       "hand": "R"
     },
     {
       "pitch": 76,
-      "start": 120.4598,
+      "start": 58.4999,
       "duration": 0.2975,
       "hand": "R"
     },
     {
       "pitch": 78,
-      "start": 120.7598,
+      "start": 58.7999,
       "duration": 0.5675,
       "hand": "R"
     },
     {
       "pitch": 76,
-      "start": 121.3598,
+      "start": 59.3999,
       "duration": 0.2975,
       "hand": "R"
     },
     {
       "pitch": 74,
-      "start": 121.6598,
+      "start": 59.6999,
       "duration": 0.2825,
       "hand": "R"
     },
     {
       "pitch": 76,
-      "start": 121.9598,
+      "start": 59.9999,
       "duration": 0.2825,
       "hand": "R"
     },
     {
       "pitch": 73,
-      "start": 122.2598,
+      "start": 60.2999,
       "duration": 0.2825,
       "hand": "R"
     },
     {
       "pitch": 74,
-      "start": 122.5598,
+      "start": 60.5999,
       "duration": 0.2825,
       "hand": "R"
     },
     {
       "pitch": 76,
-      "start": 122.8598,
+      "start": 60.8999,
       "duration": 0.2825,
       "hand": "R"
     },
     {
       "pitch": 78,
-      "start": 123.15979,
+      "start": 61.19989,
       "duration": 0.2825,
       "hand": "R"
     },
     {
       "pitch": 76,
-      "start": 123.45979,
+      "start": 61.49989,
       "duration": 0.2825,
       "hand": "R"
     },
     {
       "pitch": 74,
-      "start": 123.75979,
+      "start": 61.79989,
       "duration": 0.2825,
       "hand": "R"
     },
     {
       "pitch": 73,
-      "start": 124.05979,
+      "start": 62.09989,
       "duration": 0.2825,
       "hand": "R"
     },
     {
       "pitch": 74,
-      "start": 124.35979,
+      "start": 62.39989,
       "duration": 0.5675,
       "hand": "R"
     },
     {
       "pitch": 71,
-      "start": 124.95979,
+      "start": 62.99989,
       "duration": 0.2975,
       "hand": "R"
     },
     {
       "pitch": 73,
-      "start": 125.25979,
+      "start": 63.29989,
       "duration": 0.2975,
       "hand": "R"
     },
     {
       "pitch": 74,
-      "start": 125.55979,
+      "start": 63.59989,
       "duration": 0.5675,
       "hand": "R"
     },
     {
       "pitch": 74,
-      "start": 126.15979,
+      "start": 64.19989,
       "duration": 0.2975,
       "hand": "R"
     },
     {
       "pitch": 76,
-      "start": 126.45979,
+      "start": 64.49989,
       "duration": 0.2825,
       "hand": "R"
     },
     {
       "pitch": 78,
-      "start": 126.75979,
+      "start": 64.79989,
       "duration": 0.2825,
       "hand": "R"
     },
     {
       "pitch": 79,
-      "start": 127.05979,
+      "start": 65.09989,
       "duration": 0.2825,
       "hand": "R"
     },
     {
       "pitch": 78,
-      "start": 127.35979,
+      "start": 65.39989,
       "duration": 0.2825,
       "hand": "R"
     },
     {
       "pitch": 76,
-      "start": 127.65979,
+      "start": 65.69989,
       "duration": 0.2825,
       "hand": "R"
     },
     {
       "pitch": 78,
-      "start": 127.95979,
+      "start": 65.99989,
       "duration": 0.2825,
       "hand": "R"
     },
     {
       "pitch": 74,
-      "start": 128.25979,
+      "start": 66.29989,
       "duration": 0.2825,
       "hand": "R"
     },
     {
       "pitch": 73,
-      "start": 128.55979,
+      "start": 66.59989,
       "duration": 0.2825,
       "hand": "R"
     },
     {
       "pitch": 74,
-      "start": 128.85979,
+      "start": 66.89989,
       "duration": 0.2825,
       "hand": "R"
     },
     {
       "pitch": 71,
-      "start": 129.15978,
+      "start": 67.19988,
       "duration": 0.5675,
       "hand": "R"
     },
     {
       "pitch": 74,
-      "start": 129.75978,
+      "start": 67.79988,
       "duration": 0.2975,
       "hand": "R"
     },
     {
       "pitch": 73,
-      "start": 130.05978,
+      "start": 68.09988,
       "duration": 0.2975,
       "hand": "R"
     },
     {
       "pitch": 71,
-      "start": 130.35978,
+      "start": 68.39988,
       "duration": 0.5675,
       "hand": "R"
     },
     {
       "pitch": 69,
-      "start": 130.95978,
+      "start": 68.99988,
       "duration": 0.2975,
       "hand": "R"
     },
     {
       "pitch": 67,
-      "start": 131.25978,
+      "start": 69.29988,
       "duration": 0.2825,
       "hand": "R"
     },
     {
       "pitch": 69,
-      "start": 131.55978,
+      "start": 69.59988,
       "duration": 0.2825,
       "hand": "R"
     },
     {
       "pitch": 67,
-      "start": 131.85978,
+      "start": 69.89988,
       "duration": 0.2825,
       "hand": "R"
     },
     {
       "pitch": 66,
-      "start": 132.15978,
+      "start": 70.19988,
       "duration": 0.2825,
       "hand": "R"
     },
     {
       "pitch": 67,
-      "start": 132.45978,
+      "start": 70.49988,
       "duration": 0.2825,
       "hand": "R"
     },
     {
       "pitch": 69,
-      "start": 132.75978,
+      "start": 70.79988,
       "duration": 0.2825,
       "hand": "R"
     },
     {
       "pitch": 71,
-      "start": 133.05978,
+      "start": 71.09988,
       "duration": 0.2825,
       "hand": "R"
     },
     {
       "pitch": 73,
-      "start": 133.35978,
+      "start": 71.39988,
       "duration": 0.2825,
       "hand": "R"
     },
     {
       "pitch": 74,
-      "start": 133.65978,
+      "start": 71.69988,
       "duration": 0.2825,
       "hand": "R"
     },
     {
       "pitch": 71,
-      "start": 133.95978,
+      "start": 71.99988,
       "duration": 0.5675,
       "hand": "R"
     },
     {
       "pitch": 74,
-      "start": 134.55978,
+      "start": 72.59988,
       "duration": 0.2975,
       "hand": "R"
     },
     {
       "pitch": 73,
-      "start": 134.85978,
+      "start": 72.89988,
       "duration": 0.2975,
       "hand": "R"
     },
     {
       "pitch": 74,
-      "start": 135.15977,
+      "start": 73.19987,
       "duration": 0.5675,
       "hand": "R"
     },
     {
       "pitch": 73,
-      "start": 135.75977,
+      "start": 73.79987,
       "duration": 0.2975,
       "hand": "R"
     },
     {
       "pitch": 71,
-      "start": 136.05977,
+      "start": 74.09987,
       "duration": 0.2825,
       "hand": "R"
     },
     {
       "pitch": 73,
-      "start": 136.35977,
+      "start": 74.39987,
       "duration": 0.2825,
       "hand": "R"
     },
     {
       "pitch": 69,
-      "start": 136.65977,
+      "start": 74.69987,
       "duration": 0.2825,
       "hand": "R"
     },
     {
       "pitch": 71,
-      "start": 136.95977,
+      "start": 74.99987,
       "duration": 0.2825,
       "hand": "R"
     },
     {
       "pitch": 73,
-      "start": 137.25977,
+      "start": 75.29987,
       "duration": 0.2825,
       "hand": "R"
     },
     {
       "pitch": 74,
-      "start": 137.55977,
+      "start": 75.59987,
       "duration": 0.2825,
       "hand": "R"
     },
     {
       "pitch": 76,
-      "start": 137.85977,
+      "start": 75.89987,
       "duration": 0.2825,
       "hand": "R"
     },
     {
       "pitch": 78,
-      "start": 138.15977,
+      "start": 76.19987,
       "duration": 0.2825,
       "hand": "R"
     },
     {
       "pitch": 79,
-      "start": 138.45977,
+      "start": 76.49987,
       "duration": 0.2825,
       "hand": "R"
     },
     {
       "pitch": 78,
-      "start": 138.75977,
+      "start": 76.79987,
       "duration": 1.1425,
       "hand": "R"
     }
   ],
   "spans": [
     [
-      0.0,
-      139.90227000000002
+      0,
+      77.94237
     ]
   ]
 }
