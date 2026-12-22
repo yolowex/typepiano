@@ -1,14 +1,14 @@
-"""Keyboard layout: physical left-side keys play the left hand; right-side keys play right.
-Each row is (keys, starting octave, hand). Shift changes both hands' octaves."""
+"""Only these keys play notes. Left/right groups map to the corresponding piano hands.
+Each entry is (keys, starting octave, hand, semitone offset).
+Left Shift lowers both hands by an octave; Right Shift raises both."""
 ROWS = [
-    ("zxcvbnm", 2, "L"),
-    ("asdfghj", 3, "L"),
-    ("qwertyu", 4, "L"),
-    ("1234567", 5, "L"),
-    (",./", 3, "R"),
-    ("kl;'\\", 4, "R"),
-    ("iop[]", 5, "R"),
-    ("890-=", 6, "R"),
+    ("zxcvb", 2, "L", 0),
+    ("nm,./", 2, "R", 5),
+    ("asdfg", 3, "L", 0),
+    ("hjkl;'", 3, "R", 5),
+    ("qwert", 4, "L", 0),
+    ("yuiop", 4, "R", 5),
+    ("12345", 5, "L", 0),
+    ("6890-", 5, "R", 5),
 ]
-# Other keyboard layouts: key pressed -> key it stands for.
-ALIASES = {"#": "\\"}  # UK: the # key sits where US has backslash
+ALIASES = {}
