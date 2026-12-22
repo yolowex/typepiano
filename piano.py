@@ -150,9 +150,9 @@ class App:
         self.full = True
         self.set_screen()
         self.keys = {}  # keycode -> (midi, row)
-        for row, (chars, octave) in enumerate(ROWS):
+        for row, (chars, octave, hand) in enumerate(ROWS):
             for i, c in enumerate(chars):
-                self.keys[pygame.key.key_code(c)] = (12 * (octave + 1) + i, row)
+                self.keys[pygame.key.key_code(c)] = (12 * (octave + 1) + i, row, hand)
         for alias, c in ALIASES.items():
             self.keys[pygame.key.key_code(alias)] = self.keys[pygame.key.key_code(c)]
         self.sounds = {}
@@ -196,7 +196,7 @@ class App:
         return pygame.time.get_ticks() / 1000
 
     def label(self, m):
-        for code, (base, _) in self.keys.items():
+        for code, (base, _, _) in self.keys.items():
             if base + 12 * self.offset == m:
                 return pygame.key.name(code).upper()
         return ""
@@ -319,11 +319,11 @@ class App:
             self.message = ("PASSED   " if passed else "AGAIN   ") + self.message
         self.mode = "result"
 
-    def press(self, m):
+    def press(self, m, hand=None):
         color = BLUE
         if self.mode == "play":
             near = [(abs(self.now() - self.when(x)), i) for i, x in enumerate(self.notes)
-                    if x[0] == m and i not in self.hits]
+                    if x[0] == m and (hand is None or x[3] == hand) and i not in self.hits]
             d, i = min(near, default=(9, 0))
             if d <= .25:
                 self.hits[i] = 1.0 if d <= .12 else .6
@@ -382,13 +382,13 @@ class App:
                 self.prepare()
             self.begin(demo=True)
         elif k in self.keys and k not in self.held:
-            base, _ = self.keys[k]
+            base, _, hand = self.keys[k]
             m = base + 12 * self.offset
             if m in self.sounds:
                 self.held[k] = (m, self.sounds[m].play())
                 if self.mode == "free":
                     self.trails.append([m, self.now(), None, k])
-                self.press(m)
+                self.press(m, hand)
 
     def release(self, k):
         if k in self.held:
