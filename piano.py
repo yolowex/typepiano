@@ -1,6 +1,6 @@
 import array, glob, json, math, os, random, shutil, sys
 import pygame
-from keymap import ROWS, ALIASES
+from keymap import NOTE_KEYS, OCTAVE_KEYS
 from learner import Learner, HANDS
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -149,10 +149,16 @@ class App:
         pygame.mixer.set_num_channels(48)
         self.full = True
         self.set_screen()
-        self.keys = {}  # keycode -> (midi, row, hand)
-        for row, (chars, octave, hand, semitone) in enumerate(ROWS):
-            for i, c in enumerate(chars):
-                self.keys[pygame.key.key_code(c)] = (12 * (octave + 1) + semitone + i, row, hand)
+        # Each hand owns an independent chromatic octave. Start one octave apart.
+        self.hand_octaves = {"L": 2, "R": 3}
+        self.keys = {}  # keycode -> (semitone, hand)
+        for hand, chars in NOTE_KEYS.items():
+            for semitone, char in enumerate(chars):
+                self.keys[pygame.key.key_code(char)] = (semitone, hand)
+        self.octave_controls = {
+            pygame.key.key_code(char): action
+            for action, char in OCTAVE_KEYS.items()
+        }
         self.sounds = {}
         for m in range(LOW, HIGH + 1):
             if m % 8 == 0:
@@ -162,7 +168,7 @@ class App:
                 pygame.display.flip()
             self.sounds[m] = sound(440 * 2 ** ((m - 69) / 12), 1.5, 2.5, 5000)
         self.ticks = [sound(1800, .04, 90, 5000), sound(1200, .04, 90, 3000)]
-        self.metronome, self.offset, self.message = True, 0, ""
+        self.metronome, self.message = True, ""
         self.held, self.flash, self.trails = {}, {}, []
         self.menu()
 
@@ -194,8 +200,8 @@ class App:
         return pygame.time.get_ticks() / 1000
 
     def label(self, m):
-        for code, (base, _, _) in self.keys.items():
-            if base + 12 * self.offset == m:
+        for code, (semitone, hand) in self.keys.items():
+            if 12 * (self.hand_octaves[hand] + 1) + semitone == m:
                 return pygame.key.name(code).upper()
         return ""
 
@@ -279,7 +285,7 @@ class App:
         self.speed = 1.0
         self.spb = 60 / (self.song["bpm"] * t["tempo"] * self.speed)
         self.start = t["a"]
-        self.mode, self.message, self.offset = "ready", "", 0
+        self.mode, self.message = "ready", ""
         self.hits = {}
 
     def change_speed(self, amount):
@@ -333,8 +339,20 @@ class App:
         self.flash[m] = (color, self.now() + .25)
 
     def key(self, k):
-        if k in (pygame.K_LSHIFT, pygame.K_RSHIFT):
-            self.offset = max(-2, min(2, self.offset + (1 if k == pygame.K_RSHIFT else -1)))
+        if k in self.octave_controls:
+            action = self.octave_controls[k]
+            if action == "L_UP":
+                self.hand_octaves["L"] = min(8, self.hand_octaves["L"] + 1)
+            elif action == "L_MATCH":
+                self.hand_octaves["L"] = max(1, self.hand_octaves["R"] - 1)
+            elif action == "L_DOWN":
+                self.hand_octaves["L"] = max(1, self.hand_octaves["L"] - 1)
+            elif action == "R_UP":
+                self.hand_octaves["R"] = min(8, self.hand_octaves["R"] + 1)
+            elif action == "R_MATCH":
+                self.hand_octaves["R"] = min(8, self.hand_octaves["L"] + 1)
+            elif action == "R_DOWN":
+                self.hand_octaves["R"] = max(1, self.hand_octaves["R"] - 1)
         elif k == pygame.K_F11:
             self.full = not self.full
             self.set_screen()
@@ -380,8 +398,8 @@ class App:
                 self.prepare()
             self.begin(demo=True)
         elif k in self.keys and k not in self.held:
-            base, _, hand = self.keys[k]
-            m = base + 12 * self.offset
+            semitone, hand = self.keys[k]
+            m = 12 * (self.hand_octaves[hand] + 1) + semitone
             if m in self.sounds:
                 self.held[k] = (m, self.sounds[m].play())
                 if self.mode == "free":
@@ -508,14 +526,20 @@ class App:
             self.draw_beats()
         if self.message:
             self.text(self.message, self.W // 2, 92, 40, GOLD, True)
-        self.text(f"Octave shift {self.offset:+d}   (Left Shift down, Right Shift up)", self.W // 2, self.H - 28, 26, DIM, True)
+        self.text(
+            f"Left octave: C{self.hand_octaves['L']} (T up, G = right - 1, B down)   |   "
+            f"Right octave: C{self.hand_octaves['R']} (Y up, H = left + 1, N down)",
+            self.W // 2, self.H - 28, 24, DIM, True
+        )
 
-        for chars, octave, hand, semitone in ROWS:  # colored strip = mapped key range
-            a = 12 * (octave + 1 + self.offset) + semitone
-            z = min(HIGH, a + len(chars) - 1)
+        for hand, color in (("L", PURPLE), ("R", BLUE)):
+            a = 12 * (self.hand_octaves[hand] + 1)
+            z = a + 11
             if a in self.rects and z in self.rects:
-                color = BLUE if hand == "R" else PURPLE
-                pygame.draw.rect(self.screen, color, (self.rects[a].x, self.key_y - 6, self.rects[z].right - self.rects[a].x - 2, 5))
+                pygame.draw.rect(self.screen, color, (
+                    self.rects[a].x, self.key_y - 6,
+                    self.rects[z].right - self.rects[a].x - 2, 5
+                ))
         down = {m for m, _ in self.held.values()}
         hints = set()
         if self.mode == "play" and self.task["lit"]:
