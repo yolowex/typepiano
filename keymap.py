@@ -6,9 +6,9 @@ ROWS = [
     ("qwertyu", 4, "L"),
     ("1234567", 5, "L"),
     (",./", 3, "R"),
-    ("kl;'\\\\", 4, "R"),
+    ("kl;'\\", 4, "R"),
     ("iop[]", 5, "R"),
     ("890-=", 6, "R"),
 ]
 # Other keyboard layouts: key pressed -> key it stands for.
-ALIASES = {"#": "\\\\"}  # UK: the # key sits where US has backslash
+ALIASES = {"#": "\\"}  # UK: the # key sits where US has backslash
